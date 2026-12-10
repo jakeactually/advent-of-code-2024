@@ -15,7 +15,7 @@ pub fn get_add(a: (i32, i32), b: (i32, i32)) -> (i32, i32) {
 }
 
 pub fn is_in_bounds((x, y): (i32, i32), (width, height): (i32, i32)) -> bool {
-    x >= 0 && x <= width && y >= 0 && y <= height
+    x >= 0 && x < width && y >= 0 && y < height
 }
 
 pub fn run() -> Result<(), String> {
@@ -25,7 +25,7 @@ pub fn run() -> Result<(), String> {
 
     let grid: Vec<Vec<char>> = text.lines().map(|x| x.chars().collect()).collect();
     let height = grid.len() as i32;
-    let width = grid[0].len() as i32; 
+    let width = grid[0].len() as i32;
     let mut antennas: Vec<(char, i32, i32)> = vec![];
 
     for (y, line) in grid.iter().enumerate() {
