@@ -55,16 +55,21 @@ pub fn run() -> Result<(), String> {
         for i in 0..len - 1 {
             for j in (i + 1)..len {
                 let dist = get_dist(coords[i], coords[j]);
-                let sub = get_sub(coords[i], dist);
-                let add = get_add(coords[j], dist);
+                let mut sub = get_sub(coords[i], dist);
+                let mut add = get_add(coords[j], dist);
                 
-                if is_in_bounds(sub, bounds) {
+                while is_in_bounds(sub, bounds) {
                     total.insert(sub);
+                    sub = get_sub(sub, dist);
                 }
 
-                if is_in_bounds(add, bounds) {
+                while is_in_bounds(add, bounds) {
                     total.insert(add);
+                    add = get_add(add, dist);
                 }
+
+                total.insert(coords[i]);
+                total.insert(coords[j]);
             }
         }
     }
